@@ -36,6 +36,17 @@ flutter devices          # shows the id of your phone
 
 Without an id, `build.sh` installs on the author's phone.
 
+Release builds are signed with the key described in `android/key.properties`, which is
+not in the repository. Without that file they are signed with your debug key, which is
+fine for your own phone. To use your own key, create the file with these entries:
+
+```properties
+storeFile=/path/to/your-key.jks
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
 Run the checks with:
 
 ```bash
