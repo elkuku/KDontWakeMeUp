@@ -24,9 +24,20 @@ enum ClockZone {
 
   /// Hours since local midnight at [instant], from 0 up to (not including) 24.
   double hourAt(DateTime instant) {
-    final local = instant.toUtc().add(offsetAt(instant));
+    final local = _localTime(instant);
     return local.hour + local.minute / 60 + local.second / 3600;
   }
+
+  /// Whether it is night at [instant]: from 20:00 through 08:00, so the day
+  /// starts at 08:01.
+  bool isAsleepAt(DateTime instant) {
+    final local = _localTime(instant);
+    final minutes = local.hour * 60 + local.minute;
+    return minutes >= nightStartHour * 60 || minutes <= nightEndHour * 60;
+  }
+
+  DateTime _localTime(DateTime instant) =>
+      instant.toUtc().add(offsetAt(instant));
 }
 
 /// EU rule: summer time lasts from the last Sunday in March to the last Sunday
