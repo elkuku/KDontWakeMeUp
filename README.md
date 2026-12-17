@@ -1,18 +1,55 @@
 # KDontWakeMeUp
 
-Shown on the phone as "Llámame".
+A small Android app that answers one question: can I call now, or is it the
+middle of the night over there? On the phone it is called **Llámame**.
 
-A 24-hour analog clock with two hour hands, showing whether it is day or night
-(20:00 to 8:00) in two time zones:
+<img src="screenshots/clock.png" width="300" alt="24-hour clock with two hands that end in faces, and a message below it">
 
-| Face | Time zone |
+## What it shows
+
+One 24-hour analog dial, with 24 at the top and 12 at the bottom. The blue part is
+night (20:00 to 8:00), the yellow part is day. There are no minute or second hands,
+only one hour hand for each of two time zones, told apart by the face at its end:
+
+| Face | Time zone | Summer time |
+|---|---|---|
+| `assets/faces/gmt_plus_1.png` | GMT+1 | Yes, by the European rules |
+| `assets/faces/gmt_minus_5.png` | GMT-5 | No |
+
+The message follows GMT-5 time:
+
+| Time at GMT-5 | Message |
 |---|---|
-| `assets/faces/gmt_plus_1.png` | GMT+1, with European summer time |
-| `assets/faces/gmt_minus_5.png` | GMT-5, without summer time |
+| 20:00 to 8:00 | 😴 🛌 Estoy durmiendo |
+| 8:01 to 19:59 | 😀 📞 Llámame! |
 
-Below the clock, a message follows GMT-5 time: "Estoy durmiendo" from 20:00 to 8:00,
-"Llámame!" from 8:01 to 19:59.
+Both times are calculated from UTC, so the phone's own time zone doesn't matter.
+The app asks for no permissions and works offline.
 
-To change a face, replace its file with a square picture. It is cropped to a circle.
+## Build and install
 
-`./build.sh` builds the app and installs it on the phone.
+You need [Flutter](https://docs.flutter.dev/get-started/install) and an Android
+phone with USB debugging turned on.
+
+```bash
+flutter devices          # shows the id of your phone
+./build.sh <device-id>   # builds the release APK and installs it
+```
+
+Without an id, `build.sh` installs on the author's phone.
+
+Run the checks with:
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Make it yours
+
+- **Faces:** replace the two files in `assets/faces/` with square pictures. They are
+  cropped to a circle.
+- **Night hours and time zones:** `lib/zone_time.dart`
+- **Message:** `lib/call_message.dart`
+- **App name:** `android:label` in `android/app/src/main/AndroidManifest.xml`
+- **App icon:** the `ic_launcher` files in `android/app/src/main/res/mipmap-*`
