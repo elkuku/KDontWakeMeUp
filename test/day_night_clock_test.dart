@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kdontwakemeup/day_night_clock.dart';
+import 'package:kdontwakemeup/zone_time.dart';
+
+void main() {
+  testWidgets('faces sit at their hours and move with time', (tester) async {
+    // 18:00 at GMT+1 (left) and 12:00 at GMT-5 (bottom).
+    var now = DateTime.utc(2026, 12, 17, 17);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(child: DayNightClock(now: () => now)),
+      ),
+    );
+    final center = tester.getCenter(find.byType(DayNightClock));
+    Offset face(ClockZone zone) =>
+        tester.getCenter(find.byKey(ValueKey(zone))) - center;
+
+    expect(face(ClockZone.gmtPlus1).dx, lessThan(-50));
+    expect(face(ClockZone.gmtPlus1).dy, moreOrLessEquals(0, epsilon: 0.01));
+    expect(face(ClockZone.gmtMinus5).dx, moreOrLessEquals(0, epsilon: 0.01));
+    expect(face(ClockZone.gmtMinus5).dy, greaterThan(50));
+
+    // Six hours later: 24:00 (top) and 18:00 (left).
+    now = now.add(const Duration(hours: 6));
+    await tester.pump(const Duration(seconds: 15));
+    expect(face(ClockZone.gmtPlus1).dy, lessThan(-50));
+    expect(face(ClockZone.gmtMinus5).dx, lessThan(-50));
+  });
+}
