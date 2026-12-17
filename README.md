@@ -3,8 +3,6 @@
 A small Android app that answers one question: can I call now, or is it the
 middle of the night over there? On the phone it is called **Llámame**.
 
-<img src="screenshots/clock.png" width="300" alt="24-hour clock with two hands that end in faces, and a message below it">
-
 ## What it shows
 
 One 24-hour analog dial, with 24 at the top and 12 at the bottom. The blue part is
@@ -53,3 +51,7 @@ flutter test
 - **Message:** `lib/call_message.dart`
 - **App name:** `android:label` in `android/app/src/main/AndroidManifest.xml`
 - **App icon:** the `ic_launcher` files in `android/app/src/main/res/mipmap-*`
+
+## License
+
+[WTFPL](LICENSE)
